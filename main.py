@@ -29,6 +29,7 @@ def advice_text() -> str:
     text = ADVICE
     assert 1 <= len(text) <= 280, f"entry is {len(text)} characters, gate wants 1-280"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
+    assert text == text.strip(), "entry must not start or end with whitespace"
     assert text.strip(), "entry must not be only whitespace"
     text.encode("utf-8")
     return text
